@@ -910,7 +910,7 @@ if(v&&cm){const p=v.getAttribute('poster');if(p)cm.style.backgroundImage='url("'
  hide();v.addEventListener('playing',show);v.addEventListener('timeupdate',()=>{if(v.currentTime>0)show()});
  setTimeout(()=>{if(v.paused&&!(v.currentTime>0))v.style.opacity='0'},1500)}
 const m=document.getElementById('worldmap');if(!m)return;
-const MB={eu:[466.7,34,122,122],es:[470.8,104.3,44,38]};
+const MB={eu:[466.7,34,122,122],es:[470.3,97,45,44]};
 const narrow=()=>matchMedia('(max-width:600px)').matches;
 const rad=document.querySelectorAll('input[name="jview"]');
 // mobile view boxes: after the standard animation lands, glide to the mobile box
