@@ -515,7 +515,29 @@ header.nav{box-sizing:border-box;width:100%;max-width:100vw;gap:.5rem;flex-wrap:
 <link rel="alternate" hreflang="en" href="https://impokiro.github.io/Cantaruxa/en/">
 <link rel="alternate" hreflang="x-default" href="https://impokiro.github.io/Cantaruxa/">
 <link rel="canonical" href="https://impokiro.github.io/Cantaruxa/en/">
-<style>.langsel{display:flex;gap:.15rem;align-items:center;font:600 .66rem var(--sans);letter-spacing:.18em;margin:0 .6rem 0 auto;white-space:nowrap}.langsel a{color:var(--arena);opacity:.6;text-decoration:none;padding:.3rem .25rem}.langsel a:hover,.langsel a:focus-visible{opacity:1}.langsel a[aria-current]{opacity:1;border-bottom:1px solid var(--ambar)}.langsel .sep{opacity:.35}@media(max-width:760px){.langsel{margin:0 .3rem 0 auto;letter-spacing:.08em}}@media(max-width:480px){.langsel{letter-spacing:0;margin:0 .15rem 0 auto}.langsel a{padding:.3rem .15rem}.langsel .sep{display:none}.motion-btn .lbl{display:none}}</style></head>
+<style>.langsel{display:flex;gap:.15rem;align-items:center;font:600 .66rem var(--sans);letter-spacing:.18em;margin:0 .6rem 0 auto;white-space:nowrap}.langsel a{color:var(--arena);opacity:.6;text-decoration:none;padding:.3rem .25rem}.langsel a:hover,.langsel a:focus-visible{opacity:1}.langsel a[aria-current]{opacity:1;border-bottom:1px solid var(--ambar)}.langsel .sep{opacity:.35}@media(max-width:760px){.langsel{margin:0 .3rem 0 auto;letter-spacing:.08em}}@media(max-width:480px){.langsel{letter-spacing:0;margin:0 .15rem 0 auto}.langsel a{padding:.3rem .15rem}.langsel .sep{display:none}.motion-btn .lbl{display:none}}</style><style id="mapzoom-css">
+.mapwrap{position:relative;overflow:hidden;border-radius:6px}
+#worldmap{--k:1;--kr:1}
+#worldmap .trail line{stroke-width:calc(.36px / var(--kr))!important}
+#worldmap .trail.sim line{stroke-width:calc(.3px / var(--kr))!important}
+#worldmap .trail.sel line,#worldmap .trail.hov line{stroke-width:calc(.95px / var(--kr))!important;opacity:1!important}
+#worldmap .trail.hov line{stroke:#fff8e6!important}
+#worldmap .pin circle.head{r:calc(1.7px / var(--kr));stroke-width:calc(.4px / var(--kr))!important}
+#worldmap .pin.cantaruxa circle.head{r:calc(2.1px / var(--kr))}
+#worldmap .pin.both circle.head{stroke-width:calc(.7px / var(--kr))!important}
+#worldmap .pin.ilustrativo circle.head{opacity:.6}
+#worldmap .pin.sel .head,#worldmap .pin.hov .head{stroke:#F1E6CC!important;stroke-width:calc(.9px / var(--kr))!important}
+#worldmap .pin .hit{r:calc(9px / var(--k))}
+#worldmap circle.head.origin{r:calc(2.6px / var(--kr));stroke-width:calc(1.3px / var(--kr))!important}
+#worldmap .origin .hit{r:calc(9px / var(--k))}
+#worldmap #destDot{r:calc(2px / var(--kr))}
+#worldmap #route{stroke-width:calc(.75px / var(--kr))!important}
+#worldmap>path,#worldmap .stitch{vector-effect:non-scaling-stroke}
+#worldmap #plane>*{transform:scale(calc(1 / var(--kr)))}
+.maptip{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,calc(-100% - 10px));background:#1B2440;color:#F1E6CC;border:1px solid rgba(235,223,196,.45);border-radius:4px;padding:.22rem .5rem;font:600 .78rem/1.25 var(--sans);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.maptip[hidden]{display:none}
+@media(max-width:700px){#worldmap .trail line{stroke-width:calc(.75px / var(--kr))!important}#worldmap .pin circle.head{r:calc(2.4px / var(--kr))}#worldmap .pin.cantaruxa circle.head{r:calc(2.9px / var(--kr))}#worldmap .pin .hit{r:calc(16px / var(--k))}#worldmap .origin .hit{r:calc(16px / var(--k))}}
+</style></head>
 <body>
 <a class="skip" href="#escribe">Skip to the postcard composer</a>
 <div class="demo-bar" role="note">Postcards are written and sent in person, at our shop in O Grove.</div>
@@ -602,8 +624,9 @@ header.nav{box-sizing:border-box;width:100%;max-width:100vw;gap:.5rem;flex-wrap:
 <label><input type="checkbox" id="fRec" checked> <span class="sw rec"></span>Received</label>
 <label><input type="checkbox" id="fSim" checked> <span class="sw sim"></span>In this browser</label>
 <span class="j-key"><span class="sw env"></span><span class="sw rec" style="margin-left:-22px;transform:translateY(4px)"></span>Both ways (one thread per direction)</span><span class="j-key"><span class="dot real"></span>Confirmed</span><span class="j-key"><span class="dot demo"></span>Sample</span></fieldset>
+<fieldset class="j-view"><legend>View</legend><label><input type="radio" name="jview" value="world" checked> World</label><label><input type="radio" name="jview" value="eu"> Europe</label></fieldset>
 </div>
-<svg id="worldmap" viewBox="0 0 1000 400" role="img" aria-label="String art map: world map with nails in O Grove and in each place, joined by taut threads">
+<div class="mapwrap"><svg id="worldmap" viewBox="0 0 1000 400" role="img" aria-label="String art map: world map with nails in O Grove and in each place, joined by taut threads">
 <defs><filter id="felt" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .92 0 0 0 0 .87 0 0 0 0 .77 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <radialGradient id="nail" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fbf4e3"/><stop offset=".55" stop-color="#bfae88"/><stop offset="1" stop-color="#6d6450"/></radialGradient>
 <filter id="nshadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx=".6" dy=".9" stdDeviation=".5" flood-color="#000" flood-opacity=".55"/></filter></defs>
@@ -615,7 +638,7 @@ header.nav{box-sizing:border-box;width:100%;max-width:100vw;gap:.5rem;flex-wrap:
 <g id="origin" class="pin origin" data-id="ogrove" tabindex="0" role="button" aria-label="O Grove: where all the threads start and end"><title>O Grove</title><g aria-hidden="true" id="oTacks"></g><circle class="hit" cx="475.4" cy="115.3" r="12"/><circle class="head origin" cx="475.4" cy="115.3" r="3.8" fill="#E9A94F" stroke="#1B2440" stroke-width="2"/></g>
 <circle id="destDot" class="head" r="3"/><text id="destLabel" fill="#fff" font-size="13" text-anchor="middle"></text>
 <g id="plane" aria-hidden="true"><circle r="4.2" fill="#A89D82" stroke="#1B2440" stroke-width="1.2"/><path d="M-1.6 -1.6 L1.6 1.6" stroke="#1B2440" stroke-width="1"/></g>
-</svg>
+</svg></div>
 <div id="jDetail" class="j-detail" role="status" hidden></div>
 <p class="j-src">Map: Natural Earth (public domain), equirectangular projection. Coordinates: O Grove (public listing of the shop); confirmed cities (Wikipedia); sample countries placed roughly at their capital.</p>
 <ol id="steps"><li>Written</li><li>Stamped</li><li>Crosses the ocean</li><li>Arrives</li></ol>
@@ -788,5 +811,29 @@ addEventListener('resize',fitMsg);if(document.fonts&&document.fonts.ready)docume
 window.__cantaruxa={render,setFlip,THEMES,DEST,get motionOn(){return motionOn}};
 })();
 </script>
-</body>
+<script id="mapzoom-js">(function(){
+const m=document.getElementById('worldmap');if(!m)return;
+const W=[0,0,1000,400],E=[425.29, 54.13, 204.97, 81.99];
+let cur=W.slice(),anim=null;
+function set(v){m.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));const k=1000/v[2];m.style.setProperty('--k',k.toFixed(3));m.style.setProperty('--kr',Math.pow(k,.8).toFixed(3));cur=v}
+function go(t){const a=cur.slice(),red=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('still');if(anim)cancelAnimationFrame(anim);if(red){set(t);hideTip();return}
+const t0=performance.now(),D=700;function f(n){let p=Math.min(1,(n-t0)/D);p=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;set(a.map((x,i)=>x+(t[i]-x)*p));if(p<1)anim=requestAnimationFrame(f);else{anim=null;if(tipG&&tipG.isConnected)showTip(tipG)}}hideTip();anim=requestAnimationFrame(f)}
+document.querySelectorAll('input[name="jview"]').forEach(r=>r.addEventListener('change',()=>{if(r.checked)go(r.value==='eu'?E:W)}));
+const wrap=m.parentNode,tip=document.createElement('div');tip.className='maptip';tip.hidden=true;tip.setAttribute('role','tooltip');wrap.appendChild(tip);
+let tipId=null,tipG=null;
+function lab(g){const t=g.querySelector('title');return t?t.textContent:''}
+function mark(id){m.querySelectorAll('.hov').forEach(e=>e.classList.remove('hov'));if(!id)return;m.querySelectorAll('.trail[data-id="'+id+'"],.pin[data-id="'+id+'"]').forEach(e=>e.classList.add('hov'))}
+function showTip(g){const id=g.dataset.id,h=g.querySelector('.head')||g;const r=h.getBoundingClientRect(),w=wrap.getBoundingClientRect();tip.textContent=lab(g);tip.style.left=(r.left+r.width/2-w.left)+'px';tip.style.top=(r.top-w.top)+'px';tip.hidden=false;
+const tr=tip.getBoundingClientRect();let dx=0;if(tr.left<w.left+4)dx=w.left+4-tr.left;else if(tr.right>w.right-4)dx=w.right-4-tr.right;if(dx)tip.style.left=(parseFloat(tip.style.left)+dx)+'px';
+if(tr.top<w.top+2)tip.style.top=(r.bottom-w.top+tr.height+14)+'px';tipId=id;tipG=g;mark(id)}
+function hideTip(){tip.hidden=true;tipId=null;tipG=null;mark(null)}
+const pinOf=e=>e.target.closest&&e.target.closest('.pin[data-id]');
+m.addEventListener('pointerover',e=>{const g=pinOf(e);if(g&&e.pointerType!=='touch')showTip(g)});
+m.addEventListener('pointerout',e=>{const g=pinOf(e);if(g&&e.pointerType!=='touch'&&!g.contains(e.relatedTarget))hideTip()});
+m.addEventListener('pointerup',e=>{const g=pinOf(e);if(e.pointerType==='touch'){if(g)showTip(g);else hideTip()}});
+m.addEventListener('focusin',e=>{const g=pinOf(e);if(g)showTip(g)});
+m.addEventListener('focusout',e=>{if(pinOf(e))hideTip()});
+new MutationObserver(()=>{if(tipId)mark(tipId)}).observe(m.querySelector('#trails')||m,{childList:true});
+set(W);
+})();</script></body>
 </html>
