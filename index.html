@@ -545,6 +545,49 @@ header.nav{box-sizing:border-box;width:100%;max-width:100vw;gap:.5rem;flex-wrap:
 .canary svg{display:block;width:100%;height:auto}
 .canary .cpin{cursor:pointer}
 .canary .hit{fill:transparent}
+</style><style id="mobile-css">
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:480px){
+ header.nav{padding:.5rem 3vw!important;gap:.35rem!important}
+ .logo img{max-height:30px!important}
+ .langsel{font-size:.72rem!important;margin:0 .1rem 0 auto!important}
+ .langsel a{padding:.3rem .2rem!important}
+ .motion-btn{padding:.25rem .4rem!important;min-width:0!important;flex:0 0 auto}
+ .motion-btn .lbl{display:none!important}
+ .menu-btn{font-size:0!important;width:36px;height:32px;padding:0!important;position:relative;flex:0 0 auto}
+ .menu-btn::before{content:"";position:absolute;left:9px;right:9px;top:10px;height:2px;background:var(--arena);box-shadow:0 5px 0 var(--arena),0 10px 0 var(--arena)}
+}
+.cine-media{background-size:cover;background-position:53% 20%;background-repeat:no-repeat}
+.j-view{flex-wrap:nowrap!important}
+.j-view legend{width:100%}
+.j-view label{margin:0!important;padding:.35rem .8rem;border:1px solid rgba(235,223,196,.45);font-size:.85rem!important;white-space:nowrap}
+.j-view label+label{border-left:0}
+.j-view label:first-of-type{border-radius:4px 0 0 4px}.j-view label:last-of-type{border-radius:0 4px 4px 0}
+.j-view input{position:absolute;opacity:0;width:1px;height:1px}
+.j-view label:has(input:checked){background:var(--arena);color:#1B2440!important}
+.j-view label:has(input:focus-visible){outline:2px solid #D9CBA8;outline-offset:2px}
+.j-view{gap:0!important}
+.mapzoombtns{position:absolute;right:6px;top:6px;display:none;flex-direction:column;gap:4px;z-index:4}
+.mapzoombtns button{width:32px;height:32px;border-radius:4px;border:1px solid rgba(235,223,196,.5);background:rgba(27,36,64,.9);color:#F1E6CC;font:600 18px/1 var(--sans);padding:0}
+#worldmap.v-eu~.mapzoombtns,#worldmap.v-es~.mapzoombtns{display:flex}
+#worldmap.zoomed{touch-action:none;cursor:grab}
+@media(max-width:600px){
+ #worldmap.v-eu .pin circle.head{r:calc(.8px / var(--zf,1))!important}
+ #worldmap.v-eu .pin.cantaruxa circle.head{r:calc(.9px / var(--zf,1))!important}
+ #worldmap.v-eu circle.head.origin{r:calc(1.1px / var(--zf,1))!important}
+ #worldmap.v-eu .pin circle.head{stroke-width:calc(.15px / var(--zf,1))!important}
+ #worldmap.v-eu .trail line{stroke-width:calc(.25px / var(--zf,1))!important}
+ #worldmap.v-eu .pin .hit,#worldmap.v-eu .origin .hit{r:calc(2.6px / var(--zf,1))}
+ #worldmap.v-es .pin circle.head{r:calc(.3px / var(--zf,1))!important}
+ #worldmap.v-es .pin.cantaruxa circle.head{r:calc(.33px / var(--zf,1))!important}
+ #worldmap.v-es circle.head.origin{r:calc(.45px / var(--zf,1))!important}
+ #worldmap.v-es .pin circle.head{stroke-width:calc(.06px / var(--zf,1))!important}
+ #worldmap.v-es .trail line{stroke-width:calc(.1px / var(--zf,1))!important}
+ #worldmap.v-es .pin .hit,#worldmap.v-es .origin .hit{r:calc(1px / var(--zf,1))}
+ #worldmap.v-eu .pin[data-id^="es-"]{opacity:.45}
+ #worldmap.v-eu .pin[data-id^="es-"] circle.head{r:calc(.45px / var(--zf,1))!important}
+ .canary{width:22%!important;min-width:0!important;left:4px!important;bottom:4px!important}
+}
 </style></head>
 <body>
 <a class="skip" href="#escribe">Saltar ao compositor de postais</a>
@@ -860,5 +903,46 @@ box.addEventListener('pointerup',e=>{const g=pinOf(e);if(g&&e.pointerType==='tou
 box.addEventListener('click',e=>{const g=pinOf(e);if(!g)return;const t=m.querySelector('.pin[data-id="'+g.dataset.id+'"]');if(t)t.dispatchEvent(new MouseEvent('click',{bubbles:true}))});
 const upd=()=>{const v=(document.querySelector('input[name="jview"]:checked')||{}).value;m.classList.toggle('v-es',v==='es');m.classList.toggle('v-eu',v==='eu');box.classList.toggle('on',v==='es')};
 document.querySelectorAll('input[name="jview"]').forEach(r=>r.addEventListener('change',upd));upd();
+})();</script><script id="mobile-js">(function(){
+const v=document.getElementById('clipVideo'),cm=document.querySelector('.cine-media');
+if(v&&cm){const p=v.getAttribute('poster');if(p)cm.style.backgroundImage='url("'+p+'")';
+ const show=()=>{v.style.opacity=''};const hide=()=>{if(!(v.currentTime>0&&!v.paused))v.style.opacity='0'};
+ hide();v.addEventListener('playing',show);v.addEventListener('timeupdate',()=>{if(v.currentTime>0)show()});
+ setTimeout(()=>{if(v.paused&&!(v.currentTime>0))v.style.opacity='0'},1500)}
+const m=document.getElementById('worldmap');if(!m)return;
+const MB={eu:[466.7,34,122,122],es:[470.8,104.3,44,38]};
+const narrow=()=>matchMedia('(max-width:600px)').matches;
+const rad=document.querySelectorAll('input[name="jview"]');
+// mobile view boxes: after the standard animation lands, glide to the mobile box
+function vb(){return m.getAttribute('viewBox').split(/[ ,]+/).map(Number)}
+function setVB(b){m.setAttribute('viewBox',b.map(n=>n.toFixed(2)).join(' '));const k=1000/b[2];m.style.setProperty('--k',k.toFixed(3));m.style.setProperty('--kr',Math.pow(k,.8).toFixed(3))}
+let base=null,zf=1,anim=null;
+function anim2(t,D){if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('still')){setVB(t);return}const a=vb();if(anim)cancelAnimationFrame(anim);const t0=performance.now();function f(n){let p=Math.min(1,(n-t0)/D);p=1-Math.pow(1-p,3);setVB(a.map((x,i)=>x+(t[i]-x)*p));if(p<1)anim=requestAnimationFrame(f)}anim=requestAnimationFrame(f)}
+function cur(){return (document.querySelector('input[name="jview"]:checked')||{}).value||'world'}
+function apply(){zf=1;m.style.setProperty('--zf',1);m.classList.remove('zoomed');const c=cur();base=null;if(narrow()&&MB[c]){base=MB[c];{const red=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('still');setTimeout(()=>anim2(base,450),red?20:760)}}}
+rad.forEach(r=>r.addEventListener('change',apply));
+let lw=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)>40){lw=innerWidth;const c=cur();if(narrow()&&MB[c]){base=MB[c];zf=1;m.style.setProperty('--zf',1);setVB(base)}}});
+// zoom buttons + drag/pinch when zoomed (Europe/Spain views)
+const wrap=m.parentNode,bx=document.createElement('div');bx.className='mapzoombtns';
+bx.innerHTML='<button type="button" data-z="in" aria-label="Achegar">+</button><button type="button" data-z="out" aria-label="Afastar">−</button><button type="button" data-z="reset" aria-label="Vista inicial">↺</button>';
+m.after(bx);
+function zoomTo(nz,cx,cy){const b=vb(),o=base||b;nz=Math.max(1,Math.min(6,nz));const cw=b[2],ch=b[3],nw=(o[2]*(base?1:1))/nz*(base?1:zf),nh=nw*ch/cw;
+ if(cx==null){cx=b[0]+cw/2;cy=b[1]+ch/2}
+ const fx=(cx-b[0])/cw,fy=(cy-b[1])/ch;let nb=[cx-fx*nw,cy-fy*nh,nw,nh];zf=nz;m.style.setProperty('--zf',(zf).toFixed(3));m.classList.toggle('zoomed',zf>1.01);setVB(nb)}
+function ref(){return base||REF||vb()}
+let REF=null;
+rad.forEach(r=>r.addEventListener('change',()=>{REF=null}));
+bx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!REF)REF=vb();const o=base||REF;
+ if(b.dataset.z==='reset'){zf=1;m.style.setProperty('--zf',1);m.classList.remove('zoomed');setVB(o);return}
+ const nz=b.dataset.z==='in'?zf*1.6:zf/1.6;const c=vb(),cx=c[0]+c[2]/2,cy=c[1]+c[3]/2,z=Math.max(1,Math.min(6,nz)),nw=o[2]/z,nh=o[3]/z;
+ zf=z;m.style.setProperty('--zf',z.toFixed(3));m.classList.toggle('zoomed',z>1.01);setVB(z<=1.001?o:[cx-nw/2,cy-nh/2,nw,nh])});
+const pts=new Map();let last=null;
+function toSvg(x,y){const r=m.getBoundingClientRect(),b=vb();return[b[0]+(x-r.left)/r.width*b[2],b[1]+(y-r.top)/r.height*b[3]]}
+m.addEventListener('pointerdown',e=>{if(!m.classList.contains('zoomed')&&e.pointerType!=='touch')return;pts.set(e.pointerId,[e.clientX,e.clientY])});
+m.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const pr=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);const r=m.getBoundingClientRect(),b=vb();
+ if(pts.size===1&&m.classList.contains('zoomed')){const dx=(e.clientX-pr[0])/r.width*b[2],dy=(e.clientY-pr[1])/r.height*b[3];setVB([b[0]-dx,b[1]-dy,b[2],b[3]])}
+ else if(pts.size===2&&(m.classList.contains('v-eu')||m.classList.contains('v-es'))){const [a,c]=[...pts.values()];const d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(last){if(!REF)REF=vb();const o=base||REF;const z=Math.max(1,Math.min(6,zf*d/last));const mid=toSvg((a[0]+c[0])/2,(a[1]+c[1])/2),fx=(mid[0]-b[0])/b[2],fy=(mid[1]-b[1])/b[3],nw=o[2]/z,nh=o[3]/z;zf=z;m.style.setProperty('--zf',z.toFixed(3));m.classList.toggle('zoomed',z>1.01);setVB(z<=1.001?o:[mid[0]-fx*nw,mid[1]-fy*nh,nw,nh])}last=d}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>m.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)last=null}));
+m.addEventListener('touchmove',e=>{if(e.touches.length===2&&(m.classList.contains('v-eu')||m.classList.contains('v-es')))e.preventDefault()},{passive:false});
 })();</script></body>
 </html>
