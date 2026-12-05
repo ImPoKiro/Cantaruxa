@@ -1,0 +1,42 @@
+name: materialize-story-mp4
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'correos/story.js'
+      - '.github/workflows/materialize-story-mp4.yml'
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode story.js to correos/story.mp4
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, base64
+          js = Path('correos/story.js').read_text()
+          m = re.search(r'data:video/mp4;base64,([^"]+)', js)
+          if not m:
+              raise SystemExit('no data URI in story.js')
+          data = base64.b64decode(m.group(1))
+          dest = Path('correos/story.mp4')
+          if dest.exists() and dest.read_bytes() == data:
+              print('story.mp4 already up to date')
+              Path('/tmp/skip').write_text('1')
+          else:
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              dest.write_bytes(data)
+              print('wrote', dest, 'bytes', len(data))
+          PY
+      - name: Commit and push
+        run: |
+          if [ -f /tmp/skip ]; then echo skip; exit 0; fi
+          git config user.name "ImPoKiro"
+          git config user.email "siradellafilms@gmail.com"
+          git add correos/story.mp4
+          git commit -m "Add Correos story video (correos/story.mp4)."
+          git push
