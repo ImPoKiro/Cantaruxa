@@ -699,21 +699,17 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="ed-mark" aria-hidden="true">C</div>
 </section>
 <section id="escribe"><div class="wrap">
-<span class="kicker">Composer</span>
 <h2>Write your postcard</h2>
 <p class="lead">Postcards aren't sent through the website: they're written and sent in person, at our shop in O Grove. From person to person.</p>
 <div class="composer">
 <form id="form" novalidate>
-<fieldset><legend>1 · The photograph</legend><div class="themes" id="themes"></div></fieldset>
-<label class="l" for="caption">2 · Front title</label>
-<input type="text" id="caption" maxlength="32" value="Greetings from O Grove">
-<p class="hint">Max. 32 characters.</p><br>
-<label class="l" for="msg">3 · Your message</label>
+<fieldset><legend>1 · The photo postcard</legend><div class="themes" id="themes"></div></fieldset>
+<label class="l" for="msg">2 · Your message</label>
 <textarea id="msg" maxlength="320" aria-describedby="count">Thinking of you today from O Grove…</textarea>
 <p class="hint" id="count" aria-live="polite"></p><p class="ed-note" aria-hidden="true">Your handwriting, your keepsake.</p><br>
 <div class="row">
-<div style="flex:1 1 200px"><label class="l" for="to">4 · To (first name only)</label><input type="text" id="to" maxlength="28" value="Lúa" autocomplete="off"></div>
-<div style="flex:1 1 200px"><label class="l" for="dest">5 · Destination country</label><input type="text" id="destSearch" placeholder="Search country or city…" aria-label="Search destination" autocomplete="off"><select id="dest"></select></div>
+<div style="flex:1 1 200px"><label class="l" for="to">3 · For whom…</label><input type="text" id="to" maxlength="28" value="Lúa" autocomplete="off"></div>
+<div style="flex:1 1 200px"><label class="l" for="dest">4 · Destination country</label><input type="text" id="destSearch" placeholder="Search country or city…" aria-label="Search destination" autocomplete="off"><select id="dest"></select></div>
 </div>
 <p class="hint">Just a first name for the preview. Don’t enter addresses or personal details.</p>
 </form>
@@ -866,7 +862,7 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function fitMsg(){const m=$('pmsg');if(!m)return;m.style.fontSize='';let s=parseFloat(getComputedStyle(m).fontSize)||14,n=0;while(m.scrollHeight>m.clientHeight+1&&s>8&&n<30){s-=.5;m.style.fontSize=s+'px';n++}}
 function render(){
 const t=THEMES[theme];
-$('front').innerHTML=`<img class="fphoto" src="${t.src}" alt="Postcard: ${t.alt}"><span class="fshade" aria-hidden="true"></span><span class="caption">${esc($('caption').value||'Greetings')}</span>`;
+$('front').innerHTML=`<img class="fphoto" src="${t.src}" alt="Postcard: ${t.alt}"><span class="fshade" aria-hidden="true"></span>`;
 $('pmsg').textContent=$('msg').value;fitMsg();
 $('count').textContent=`${$('msg').value.length}/320 characters`;
 $('pto').textContent='To: '+($('to').value||'…');
@@ -932,8 +928,8 @@ $('jMarkEnv').onclick=()=>addHist(PLACES[$('jPlace').value].id,'env','marca');
 $('jMarkRec').onclick=()=>addHist(PLACES[$('jPlace').value].id,'rec','marca');
 $('jReset').onclick=()=>{HIST=[];try{localStorage.removeItem(STORE)}catch(e){}drawMap()};
 document.addEventListener('change',e=>{if(e.target.name==='theme'){theme=e.target.value;render()}});
-['caption','msg','to','dest'].forEach(id=>$(id).addEventListener('input',render));
-$('msg').addEventListener('focus',()=>setFlip(true));$('to').addEventListener('focus',()=>setFlip(true));$('caption').addEventListener('focus',()=>setFlip(false));
+['msg','to','dest'].forEach(id=>$(id).addEventListener('input',render));
+$('msg').addEventListener('focus',()=>setFlip(true));$('to').addEventListener('focus',()=>setFlip(true));
 function setFlip(v){$('card').classList.toggle('flipped',v);$('flip').setAttribute('aria-pressed',v)}
 $('flip').onclick=()=>setFlip(!$('card').classList.contains('flipped'));
 let running=false;
