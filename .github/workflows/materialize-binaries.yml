@@ -1,0 +1,42 @@
+name: materialize-binaries
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'correos/binaries.json'
+      - '.github/workflows/materialize-binaries.yml'
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode correos/binaries.json into files
+        run: |
+          python3 - <<'PY'
+          import json, base64
+          from pathlib import Path
+          payload = json.loads(Path('correos/binaries.json').read_text())
+          changed = False
+          for item in payload:
+              dest = Path(item['path'])
+              data = base64.b64decode(item['b64'])
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              if dest.exists() and dest.read_bytes() == data:
+                  continue
+              dest.write_bytes(data)
+              changed = True
+              print('wrote', dest, len(data))
+          Path('/tmp/changed').write_text('1' if changed else '0')
+          print('changed', changed, 'items', len(payload))
+          PY
+      - name: Commit and push
+        run: |
+          if [ "$(cat /tmp/changed)" != 1 ]; then echo skip; exit 0; fi
+          git config user.name "ImPoKiro"
+          git config user.email "siradellafilms@gmail.com"
+          git add -A -- correos/stamps
+          git commit -m "Add optimized Correos stamp images for the gallery."
+          git push
