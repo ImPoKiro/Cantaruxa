@@ -610,21 +610,23 @@ html,body{overflow-x:hidden;max-width:100%}
 .co-media{position:relative;overflow:hidden;border-radius:8px;background:#0f1528 center/cover no-repeat;aspect-ratio:9/16;width:auto;max-width:100%;max-height:min(72vh,580px);margin-inline:auto;justify-self:center;box-shadow:0 12px 40px rgba(0,0,0,.28)}
 .co-media video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .co-media.no-vid video{opacity:0}
-#correos .co-stamps-block{grid-column:1/-1;margin-top:.4rem}
-#correos .co-stamps-block h3{font:700 .72rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--arena);opacity:.75;margin:0 0 1rem}
-.co-stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,2vw,1.2rem);list-style:none;margin:0;padding:0}
-.co-stamp{aspect-ratio:4/5;background:#EDE3CE;position:relative;
+#correos .co-stamps-block{grid-column:1/-1;margin-top:.4rem;min-width:0}
+#correos .co-stamps-block h3{font:700 .72rem var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--arena);opacity:.75;margin:0 0 .85rem}
+.co-stamps{display:flex;gap:clamp(.5rem,1.5vw,.85rem);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:.15rem;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;list-style:none;margin:0;padding:.2rem .15rem .7rem;scrollbar-color:rgba(233,169,79,.55) transparent;scrollbar-width:thin}
+.co-stamps::-webkit-scrollbar{height:6px}
+.co-stamps::-webkit-scrollbar-thumb{background:rgba(233,169,79,.55);border-radius:3px}
+.co-stamp{flex:0 0 auto;height:clamp(9.4rem,28vw,12.5rem);scroll-snap-align:start;background:#EDE3CE;position:relative;
   box-shadow:0 4px 14px rgba(0,0,0,.22);
   mask:radial-gradient(circle at 8px 8px,#000 5px,transparent 5.5px) -8px -8px/16px 16px,linear-gradient(#000,#000) center/calc(100% - 10px) calc(100% - 10px) no-repeat;
   -webkit-mask:radial-gradient(circle at 8px 8px,#000 5px,transparent 5.5px) -8px -8px/16px 16px,linear-gradient(#000,#000) center/calc(100% - 10px) calc(100% - 10px) no-repeat}
-.co-stamp img{width:100%;height:100%;object-fit:cover;display:block}
-.co-stamp.empty{background:repeating-linear-gradient(-18deg,rgba(27,36,64,.04) 0 8px,transparent 8px 16px),#EDE3CE}
-.co-credit{font-size:.75rem;opacity:.55;margin:.8rem 0 0}
+.co-stamp picture,.co-stamp img{height:100%;width:auto;display:block;object-fit:contain}
+.co-stamp.empty{aspect-ratio:4/5;width:auto;background:repeating-linear-gradient(-18deg,rgba(27,36,64,.04) 0 8px,transparent 8px 16px),#EDE3CE}
+.co-credit{font-size:.75rem;opacity:.55;margin:.35rem 0 0}
 @media(max-width:700px){
   #correos .wrap{grid-template-columns:1fr}
   .co-media{width:100%;max-width:min(100%,360px);max-height:none}
   .co-logo-plate{width:3.15rem;height:3.15rem;padding:.36rem;border-radius:10px}
-  .co-stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co-stamp{height:9.4rem}
 }
 </style></head>
 <body>
@@ -719,13 +721,31 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 <div class="co-stamps-block">
 <h3>Selos oficiais</h3>
-<ul class="co-stamps">
-<li class="co-stamp empty" aria-label="Espazo para unha fotografía dun selo oficial de Correos"></li>
-<li class="co-stamp empty" aria-label="Espazo para unha fotografía dun selo oficial de Correos"></li>
-<li class="co-stamp empty" aria-label="Espazo para unha fotografía dun selo oficial de Correos"></li>
-<li class="co-stamp empty" aria-label="Espazo para unha fotografía dun selo oficial de Correos"></li>
+<ul class="co-stamps" tabindex="0">
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/175-anos-primer-sello.webp"><img src="correos/stamps/175-anos-primer-sello.jpg" alt="175 años del primer sello postal de España" width="422" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/turismo-sostenible-regenerativo.webp"><img src="correos/stamps/turismo-sostenible-regenerativo.jpg" alt="Turismo sostenible y regenerativo" width="600" height="423" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/disello-concurso-2023.webp"><img src="correos/stamps/disello-concurso-2023.jpg" alt="Disello, ganador del concurso 2023" width="429" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/nino-bravo.webp"><img src="correos/stamps/nino-bravo.jpg" alt="Nino Bravo" width="600" height="424" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/posidonia-oceanica-europa.webp"><img src="correos/stamps/posidonia-oceanica-europa.jpg" alt="Posidonia oceánica, serie Europa" width="600" height="429" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/clunia-burgos-europa-2025.webp"><img src="correos/stamps/clunia-burgos-europa-2025.jpg" alt="Yacimiento romano de Clunia, Burgos" width="424" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/amnistia-internacional.webp"><img src="correos/stamps/amnistia-internacional.jpg" alt="Amnistía Internacional" width="600" height="433" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/dia-orgullo-lgtbi.webp"><img src="correos/stamps/dia-orgullo-lgtbi.jpg" alt="Día del Orgullo LGTBI" width="600" height="424" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/dia-de-los-abuelos.webp"><img src="correos/stamps/dia-de-los-abuelos.jpg" alt="Día de los Abuelos" width="425" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/dia-de-la-amistad.webp"><img src="correos/stamps/dia-de-la-amistad.jpg" alt="Día de la Amistad" width="600" height="442" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/soledad-no-deseada.webp"><img src="correos/stamps/soledad-no-deseada.jpg" alt="Soledad no deseada" width="429" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/maruja-mallo.webp"><img src="correos/stamps/maruja-mallo.jpg" alt="Maruja Mallo" width="420" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/dolors-aleu.webp"><img src="correos/stamps/dolors-aleu.jpg" alt="Dolors Aleu" width="424" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/maria-bernardo-de-quiros.webp"><img src="correos/stamps/maria-bernardo-de-quiros.jpg" alt="María Bernardo de Quirós" width="433" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/ana-carmona.webp"><img src="correos/stamps/ana-carmona.jpg" alt="Ana Carmona" width="426" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/isabel-zendal.webp"><img src="correos/stamps/isabel-zendal.jpg" alt="Isabel Zendal" width="427" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/elena-jordi.webp"><img src="correos/stamps/elena-jordi.jpg" alt="Elena Jordi" width="434" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/almudena-grandes.webp"><img src="correos/stamps/almudena-grandes.jpg" alt="Almudena Grandes" width="424" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/50-aniversario-el-pais.webp"><img src="correos/stamps/50-aniversario-el-pais.jpg" alt="50 aniversario de El País" width="600" height="524" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/50-aniversario-abeja-maya.webp"><img src="correos/stamps/50-aniversario-abeja-maya.jpg" alt="50 aniversario de La Abeja Maya" width="600" height="521" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/marisa-paredes.webp"><img src="correos/stamps/marisa-paredes.jpg" alt="Marisa Paredes" width="442" height="600" loading="lazy" decoding="async"></picture></li>
+<li class="co-stamp"><picture><source type="image/webp" srcset="correos/stamps/ile-150-institucion-libre-ensenanza.webp"><img src="correos/stamps/ile-150-institucion-libre-ensenanza.jpg" alt="150 aniversario de la Institución Libre de Enseñanza" width="433" height="600" loading="lazy" decoding="async"></picture></li>
 </ul>
-
+<p class="co-credit">Selos: Correos</p>
 </div>
 </div>
 </section>
