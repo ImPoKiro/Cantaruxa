@@ -692,6 +692,15 @@ html,body{overflow-x:hidden;max-width:100%}
     transform:translateX(-50%) translateY(-.4rem) rotate(0) scale(1.22)
   }
 }
+#form a.caixina-photo{
+  display:block;width:fit-content;max-width:100%;
+  margin:.45rem 0 .35rem;text-decoration:none;color:inherit
+}
+#form a.caixina-photo img{
+  display:block;width:auto;height:auto;
+  max-width:min(11.5rem,100%);max-height:14.5rem;
+  border-radius:8px;box-shadow:0 6px 18px rgba(27,36,64,.16)
+}
 </style></head>
 <body>
 <a class="skip" href="#escribe">Skip to the postcard composer</a>
@@ -755,6 +764,7 @@ html,body{overflow-x:hidden;max-width:100%}
 </ul></div>
 <p class="hint"><a href="#correos">See all the stamps →</a></p>
 <label class="l"><a href="#caixina">6 · Finally, drop your postcard in our yellow postbox</a></label>
+<a class="caixina-photo" href="#caixina"><picture><source type="image/webp" srcset="../correos/caixina.webp"><img src="../correos/caixina.jpg" width="719" height="1104" alt="A postcard going into the yellow Correos postbox at Cantaruxa" loading="lazy" decoding="async"></picture></a>
 <p class="hint"><a href="#caixina">See the postbox →</a></p>
 </div>
 </form>
