@@ -37,6 +37,13 @@ jobs:
           if [ "$(cat /tmp/changed)" != 1 ]; then echo skip; exit 0; fi
           git config user.name "ImPoKiro"
           git config user.email "siradellafilms@gmail.com"
-          git add -A -- correos/stamps
-          git commit -m "Add optimized Correos stamp images for the gallery."
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          paths=[item['path'] for item in json.loads(Path('correos/binaries.json').read_text())]
+          Path('/tmp/binary-paths').write_text('\n'.join(paths)+'\n')
+          PY
+          git add -A -- $(tr '\n' ' ' < /tmp/binary-paths)
+          if git diff --cached --quiet; then echo skip; exit 0; fi
+          git commit -m "Add optimized Correos image binaries."
           git push
